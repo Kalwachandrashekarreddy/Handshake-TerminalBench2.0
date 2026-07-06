@@ -12,7 +12,6 @@ CTRF_FILE="${VERIFIER_DIR}/ctrf.json"
 
 mkdir -p "${VERIFIER_DIR}"
 
-# Run pytest with the CTRF reporter so we get a structured results file.
 # Exit code 0 = all tests passed, anything else = at least one failure.
 pytest /tests/test_outputs.py \
     --ctrf="${CTRF_FILE}" \

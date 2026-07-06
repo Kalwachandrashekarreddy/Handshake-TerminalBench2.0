@@ -1,5 +1,5 @@
-# Approved base image, pinned by manifest-list digest for reproducibility.
-# python:3.13-slim-bookworm digest (Docker Hub).
+# Approved base image, pinned by manifest-list @sha256 digest for
+# reproducibility. Update with scripts/get-base-digest.sh if the tag changes.
 FROM python@sha256:fcbd8dfc2605ba7c2eca646846c5e892b2931e41f6227985154a596f26ab8ed7
 
 # Verifier-only dependencies. Pinned so the build is deterministic and
@@ -10,6 +10,6 @@ RUN pip install --no-cache-dir \
 
 WORKDIR /app
 
-# Agent-visible input only. No solution, no hint, no reference code
-# is copied into the agent image.
+# Agent-visible input only. Never COPY solution/, solve.sh, or any
+# reference code into the agent image. That's a leaked answer.
 COPY access.log /app/access.log
